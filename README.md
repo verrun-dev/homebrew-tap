@@ -7,4 +7,4 @@ brew install verrun-dev/tap/verrun
 verrun --version
 ```
 
-Verrun 0.1.1 is a preview. The formula builds from the source archive of the GitHub release and needs Homebrew's `python@3.13`.
+Verrun 0.1.2 is a preview. The formula builds from the source archive of the GitHub release and needs Homebrew's `python@3.13`.
