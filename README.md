@@ -15,7 +15,7 @@ verrun --version
 
 Upgrade with `brew upgrade verrun`, remove with `brew uninstall verrun`.
 
-The formula builds the source archive of the latest [GitHub release](https://github.com/verrun-dev/verrun/releases) with Homebrew's `python@3.13`. Verrun uses the Python standard library only, so nothing else is installed.
+The formula installs [Verrun 0.1.7 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.1.7) from its GitHub source archive using Homebrew's `python@3.13`. This release can regenerate declared files from project commands and shows those files in the reviewed diff. Verrun uses the Python standard library only, so nothing else is installed.
 
 ## Before the first task
 
