@@ -13,13 +13,29 @@ brew install verrun-dev/tap/verrun
 verrun --version
 ```
 
-Upgrade with `brew upgrade verrun`, remove with `brew uninstall verrun`.
+For an existing installation, update the tap and check the installed version.
 
-The formula installs [Verrun 0.1.7 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.1.7) from its GitHub source archive using Homebrew's `python@3.13`. This release can regenerate declared files from project commands and shows those files in the reviewed diff. Verrun uses the Python standard library only, so nothing else is installed.
+```sh
+brew update
+brew upgrade verrun-dev/tap/verrun
+verrun --version
+```
+
+Remove with `brew uninstall verrun`.
+
+The formula installs [Verrun 0.2.1 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.2.1) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
+
+## What's new in 0.2.1
+
+- Catch failures earlier with a targeted check before the full suite when the approved test command selects one file.
+- Verify unit and integration reports for configured Maven and Gradle builds.
+- Import local SARIF findings and track remediation separately from a confirmed rescan.
+
+If you have open tasks, review the [changelog](https://github.com/verrun-dev/verrun/blob/v0.2.1/CHANGELOG.md) and run `verrun approve ID --baseline` for each one. Verification rules and review prompts have changed.
 
 ## Before the first task
 
-You need macOS or Linux, Git, and one AI subscription with its CLI signed in:
+You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.2.1/docs/guide.md) also covers local models.
 
 | Subscription | CLI | Sign in |
 | --- | --- | --- |
@@ -36,7 +52,7 @@ verrun check             # runs your build the way a task would; no model is cal
 verrun new bug "Describe a small bug and how to reproduce it"
 ```
 
-Verrun asks before every model call and shows you the scope and the result to approve. When it is done, the change is one commit on the branch `verrun/F001`, and merging it is yours. `verrun doctor` shows what is installed and what is missing.
+Review the proposed scope and approve the final result. Verrun can deliver a verified patch or a local branch for you to merge. `verrun doctor` shows what is installed and what is missing.
 
 ## More
 
