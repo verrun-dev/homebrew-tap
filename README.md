@@ -23,19 +23,19 @@ verrun --version
 
 Remove with `brew uninstall verrun`.
 
-The formula installs [Verrun 0.2.1 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.2.1) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
+The formula installs [Verrun 0.3.0 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.3.0) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
 
-## What's new in 0.2.1
+## What's new in 0.3.0
 
-- Catch failures earlier with a targeted check before the full suite when the approved test command selects one file.
-- Verify unit and integration reports for configured Maven and Gradle builds.
-- Import local SARIF findings and track remediation separately from a confirmed rescan.
+- Before the first model call, one check says whether a verified commit can be made: ready, blocked or unknown. A working tree that could not be read stops the run and is never taken for a clean one.
+- When an automatic run stops on your own uncommitted files, fix them and answer `r` to have the check made again, or `p` to go on with a verified patch. Nothing is registered twice and no model is called.
+- `refine` says why a recorded suggestion was not reused, and `verrun report` shows the stops and the reuse of each task.
 
-If you have open tasks, review the [changelog](https://github.com/verrun-dev/verrun/blob/v0.2.1/CHANGELOG.md) and run `verrun approve ID --baseline` for each one. Verification rules and review prompts have changed.
+If you have open tasks, review the [changelog](https://github.com/verrun-dev/verrun/blob/v0.3.0/CHANGELOG.md) and run `verrun approve ID --baseline` for each one. Guarded engine modules changed. At the stop on blocking files, the answer `y` no longer selects the patch: answer `p`.
 
 ## Before the first task
 
-You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.2.1/docs/guide.md) also covers local models.
+You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.3.0/docs/guide.md) also covers local models.
 
 | Subscription | CLI | Sign in |
 | --- | --- | --- |
@@ -53,6 +53,8 @@ verrun new bug "Describe a small bug and how to reproduce it"
 ```
 
 Review the proposed scope and approve the final result. Verrun can deliver a verified patch or a local branch for you to merge. `verrun doctor` shows what is installed and what is missing.
+
+Know the change already? `verrun new` takes one sentence. Want a first task found for you? `verrun suggest` proposes up to three small ones with one model call. To let one command answer the approvals, add `--auto`; it asks once before the first check or model call, and it stops before any model call when your uncommitted files would prevent a verified commit.
 
 ## More
 
