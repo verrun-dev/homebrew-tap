@@ -23,19 +23,21 @@ verrun --version
 
 Remove with `brew uninstall verrun`.
 
-The formula installs [Verrun 0.3.0 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.3.0) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
+The formula installs [Verrun 0.3.1 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.3.1) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
 
-## What's new in 0.3.0
+## What's new in 0.3
 
 - Before the first model call, one check says whether a verified commit can be made: ready, blocked or unknown. A working tree that could not be read stops the run and is never taken for a clean one.
 - When an automatic run stops on your own uncommitted files, fix them and answer `r` to have the check made again, or `p` to go on with a verified patch. Nothing is registered twice and no model is called.
 - `refine` says why a recorded suggestion was not reused, and `verrun report` shows the stops and the reuse of each task.
 
-If you have open tasks, review the [changelog](https://github.com/verrun-dev/verrun/blob/v0.3.0/CHANGELOG.md) and run `verrun approve ID --baseline` for each one. Guarded engine modules changed. At the stop on blocking files, the answer `y` no longer selects the patch: answer `p`.
+If you have open tasks, review the [changelog](https://github.com/verrun-dev/verrun/blob/v0.3.1/CHANGELOG.md) and run `verrun approve ID --baseline` for each one. Guarded engine modules changed. At the stop on blocking files, the answer `y` no longer selects the patch: answer `p`.
+
+0.3.1 corrects three faults in that stop in 0.3.0: it no longer pins the default pipeline to the task, it leaves the rest of a saved task state alone, and a repository with no commit yet is not offered a patch.
 
 ## Before the first task
 
-You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.3.0/docs/guide.md) also covers local models.
+You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.3.1/docs/guide.md) also covers local models.
 
 | Subscription | CLI | Sign in |
 | --- | --- | --- |
