@@ -35,6 +35,16 @@ The formula installs [Verrun 0.3.2 (preview)](https://github.com/verrun-dev/verr
 
 If you have open tasks with a saved baseline, review the [changes to verification](https://github.com/verrun-dev/verrun/blob/v0.3.2/CHANGELOG.md#032-preview-2026-12-23) and renew each approval with `verrun approve ID --baseline`.
 
+## Changes on main after 0.3.2
+
+The formula above still installs the 0.3.2 release. The [development changelog](https://github.com/verrun-dev/verrun/blob/main/CHANGELOG.md#unreleased) covers later work in the source repository.
+
+- [PostgreSQL checks](https://github.com/verrun-dev/verrun/blob/main/docs/guide.md#checking-the-postgresql-version) can require an exact server version reported by the integration runner.
+- [Source dependencies](https://github.com/verrun-dev/verrun/blob/main/docs/controller.md#offline-batch-checks) can tolerate additional release notes in an automatically included changelog. Approved source and existing notes remain protected.
+- [Cross-module RED](https://github.com/verrun-dev/verrun/blob/main/docs/guide.md#red-across-modules) can check one failing unit class and require new integration methods from other modules in the same reviewed task.
+
+Review and renew open baseline approvals when moving to an engine with these changes.
+
 ## Before the first task
 
 You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.3.2/docs/guide.md) also covers local models.
@@ -61,7 +71,7 @@ Know the change already? `verrun new` takes one sentence. Want a first task foun
 ## More
 
 - [README](https://github.com/verrun-dev/verrun#readme): how it works, with diagrams of the flow and the parts.
-- [Guide](https://github.com/verrun-dev/verrun/blob/main/docs/guide.md): every command, approval and setting.
+- [Guide for 0.3.2](https://github.com/verrun-dev/verrun/blob/v0.3.2/docs/guide.md) covers commands, approvals and settings in the installed release.
 - [Changelog](https://github.com/verrun-dev/verrun/blob/main/CHANGELOG.md): what changed in each release, and how to upgrade.
 - [Issues](https://github.com/verrun-dev/verrun/issues): tell us where it stopped.
 
