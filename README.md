@@ -21,33 +21,24 @@ brew upgrade verrun-dev/tap/verrun
 verrun --version
 ```
 
-If you have several copies installed, run `"$(brew --prefix)/bin/verrun" --version` to check the Homebrew copy. Expect `verrun 0.3.2`.
+If you have several copies installed, run `"$(brew --prefix)/bin/verrun" --version` to check the Homebrew copy. Expect `verrun 0.4.0`.
 
 Remove with `brew uninstall verrun`.
 
-The formula installs [Verrun 0.3.2 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.3.2) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
+The formula installs [Verrun 0.4.0 (preview)](https://github.com/verrun-dev/verrun/releases/tag/v0.4.0) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
 
-## What's new in 0.3.2
+## What's new in 0.4.0
 
-- See the current step, remaining work, started model calls, active time and reported tokens as an interactive task progresses.
-- Resume an automatic run without losing your choice of a patch. Verrun checks the saved approval, review and test evidence before recommending the patch.
-- Detect conflicting test report paths before a build. A new Liquibase changeSet also needs approval if it runs destructive SQL from an existing script.
+- Start a Java or Kotlin Spring Boot service with Maven, an optional HTTP lookup and an optional PostgreSQL integration test.
+- Define a task interactively with `verrun new --describe`. See why a correction was needed with `verrun report --stats`.
+- Check which Python tests actually ran per file and match integration tests to JVM reports, including when a build resumes.
+- Use `verrun serve --stdio --read-only` for local task summaries without granting approval rights.
 
-If you have open tasks with a saved baseline, review the [changes to verification](https://github.com/verrun-dev/verrun/blob/v0.3.2/CHANGELOG.md#032-preview-2026-12-23) and renew each approval with `verrun approve ID --baseline`.
-
-## Changes on main after 0.3.2
-
-The formula above still installs the 0.3.2 release. The [development changelog](https://github.com/verrun-dev/verrun/blob/main/CHANGELOG.md#unreleased) covers later work in the source repository.
-
-- [PostgreSQL checks](https://github.com/verrun-dev/verrun/blob/main/docs/guide.md#checking-the-postgresql-version) can require an exact server version reported by the integration runner.
-- [Source dependencies](https://github.com/verrun-dev/verrun/blob/main/docs/controller.md#offline-batch-checks) can tolerate additional release notes in an automatically included changelog. Approved source and existing notes remain protected.
-- [Cross-module RED](https://github.com/verrun-dev/verrun/blob/main/docs/guide.md#red-across-modules) can check one failing unit class and require new integration methods from other modules in the same reviewed task.
-
-Review and renew open baseline approvals when moving to an engine with these changes.
+The approval basis changed. Review the [verification changes](https://github.com/verrun-dev/verrun/blob/v0.4.0/CHANGELOG.md#040-preview-2026-12-26) and renew baseline approvals on open tasks before continuing. After an interrupted model call, only the owner can confirm the next call in an interactive terminal with `verrun resume ID`.
 
 ## Before the first task
 
-You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.3.2/docs/guide.md) also covers local models.
+You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.4.0/docs/guide.md) also covers local models.
 
 | Subscription | CLI | Sign in |
 | --- | --- | --- |
@@ -71,7 +62,7 @@ Know the change already? `verrun new` takes one sentence. Want a first task foun
 ## More
 
 - [README](https://github.com/verrun-dev/verrun#readme): how it works, with diagrams of the flow and the parts.
-- [Guide for 0.3.2](https://github.com/verrun-dev/verrun/blob/v0.3.2/docs/guide.md) covers commands, approvals and settings in the installed release.
+- [Guide for 0.4.0](https://github.com/verrun-dev/verrun/blob/v0.4.0/docs/guide.md) covers commands, approvals and settings in the installed release.
 - [Changelog](https://github.com/verrun-dev/verrun/blob/main/CHANGELOG.md): what changed in each release, and how to upgrade.
 - [Issues](https://github.com/verrun-dev/verrun/issues): tell us where it stopped.
 
