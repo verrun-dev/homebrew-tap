@@ -13,9 +13,9 @@ brew install verrun-dev/tap/verrun
 verrun --version
 ```
 
-The formula installs [Verrun 0.8.0 beta 6](https://github.com/verrun-dev/verrun/releases/tag/v0.8.0b6)
+The formula installs [Verrun 0.8.0 beta 7](https://github.com/verrun-dev/verrun/releases/tag/v0.8.0b7)
 with Homebrew's `python@3.13`. If you have multiple installations, check the Homebrew copy with
-`"$(brew --prefix)/bin/verrun" --version`. Expect `verrun 0.8.0b6`.
+`"$(brew --prefix)/bin/verrun" --version`. Expect `verrun 0.8.0b7`.
 
 If Homebrew asks for trust, review [the formula](Formula/verrun.rb) first. If you trust it,
 you can authorize just this formula with `brew trust --formula verrun-dev/tap/verrun`
@@ -24,18 +24,20 @@ and repeat the install.
 ## Upgrade
 
 Finish active runs on the previous version and back up `.verrun/local/` privately.
-Beta 6 changes approval rules. For open tasks, [check the upgrade steps](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/README.md#upgrading-with-open-tasks) first.
+Beta 7 changes approval rules. For open tasks, [check the upgrade steps](https://github.com/verrun-dev/verrun/blob/v0.8.0b7/README.md#upgrading-with-open-tasks) first.
 
 ```sh
 brew update
 brew upgrade verrun-dev/tap/verrun
 ```
 
+If a Maven dependency stops RED with `No tests were executed!`, run `verrun init --review-checks` after finishing open tasks. Review any proposed filter before saving it.
+
 To uninstall, run `brew uninstall verrun`.
 
 ## Before the first task
 
-Use a trusted Git repository with its build tools installed. Project checks can run generated code with your account's permissions. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/docs/guide.md) also covers local models.
+Use a trusted Git repository with its build tools installed. Project checks can run generated code with your account's permissions. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.8.0b7/docs/guide.md) also covers local models.
 
 | Subscription | CLI | Sign in |
 | --- | --- | --- |
@@ -58,13 +60,13 @@ use `verrun new feature` with the same description.
 For a written brief, run `verrun feature SPEC.md` or `verrun refactor SPEC.md`.
 Use `verrun status` in the original checkout to see progress. For a multi-part plan,
 open the printed report after delivery to inspect the requirements, commits and reviews.
-See [both Startlån examples](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/docs/startlaan.md).
+See [both Startlån examples](https://github.com/verrun-dev/verrun/blob/v0.8.0b7/docs/startlaan.md).
 
 ## More
 
-- [README and walkthrough](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/README.md)
-- [Guide for 0.8.0b6](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/docs/guide.md)
-- [Changelog](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/CHANGELOG.md)
+- [README and walkthrough](https://github.com/verrun-dev/verrun/blob/v0.8.0b7/README.md)
+- [Guide for 0.8.0b7](https://github.com/verrun-dev/verrun/blob/v0.8.0b7/docs/guide.md)
+- [Changelog](https://github.com/verrun-dev/verrun/blob/v0.8.0b7/CHANGELOG.md)
 - [Report an issue](https://github.com/verrun-dev/verrun/issues) without including credentials or private data.
 
-Verrun is in beta. [Apache 2.0 license](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/LICENSE).
+Verrun is in beta. [Apache 2.0 license](https://github.com/verrun-dev/verrun/blob/v0.8.0b7/LICENSE).
