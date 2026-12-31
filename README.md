@@ -6,41 +6,36 @@ Homebrew formula for [Verrun](https://github.com/verrun-dev/verrun).
 
 Verrun (Verified Run) works in a copy of your repository. It asks coding agents for changes, runs your build and checks the test reports before delivering a local branch. You decide when to merge or push.
 
-## Install
+## Install on macOS or Linux
 
 ```sh
 brew install verrun-dev/tap/verrun
 verrun --version
 ```
 
-For an existing installation, update the tap and check the installed version.
+The formula installs [Verrun 0.8.0 beta 6](https://github.com/verrun-dev/verrun/releases/tag/v0.8.0b6)
+with Homebrew's `python@3.13`. If you have multiple installations, check the Homebrew copy with
+`"$(brew --prefix)/bin/verrun" --version`. Expect `verrun 0.8.0b6`.
+
+If Homebrew asks for trust, review [the formula](Formula/verrun.rb) first. If you trust it,
+you can authorize just this formula with `brew trust --formula verrun-dev/tap/verrun`
+and repeat the install.
+
+## Upgrade
+
+Finish active runs on the previous version and back up `.verrun/local/` privately.
+Beta 6 changes approval rules. For open tasks, [check the upgrade steps](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/README.md#upgrading-with-open-tasks) first.
 
 ```sh
 brew update
 brew upgrade verrun-dev/tap/verrun
-verrun --version
 ```
 
-If you have several copies installed, run `"$(brew --prefix)/bin/verrun" --version` to check the Homebrew copy. Expect `verrun 0.8.0b2`.
-
-Remove with `brew uninstall verrun`.
-
-The formula installs [Verrun 0.8.0 beta 2](https://github.com/verrun-dev/verrun/releases/tag/v0.8.0b2) from the release source archive using Homebrew's `python@3.13`. Verrun uses the Python standard library only.
-
-## What's new in 0.8.0 beta 2
-
-- Use `verrun refactor SPEC.md` to describe what to move and what must stay the same. Use `verrun feature SPEC.md` to build something new.
-- Keep numbered milestones in order and check dependencies between parts before implementation.
-- Save a committed acceptance check once per checkout with `verrun config acceptance acceptance/check.py`. The setting applies to managed plans.
-- Continue the only unfinished plan with `verrun feature --resume`. Specify its key if several plans match.
-
-The [terminal walkthrough](https://github.com/verrun-dev/verrun/blob/v0.8.0b2/README.md#see-it-in-action) shows how to resume an interrupted feature and inspect a refactoring across six Maven modules.
-
-**Before upgrading**, finish active runs and back up `.verrun/local/` privately. The [approval rules changed](https://github.com/verrun-dev/verrun/blob/v0.8.0b2/CHANGELOG.md#080b2-beta-2-2026-12-30). Check `verrun status ID` before renewing an open task's approval.
+To uninstall, run `brew uninstall verrun`.
 
 ## Before the first task
 
-You need macOS or Linux and Git. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.8.0b2/docs/guide.md) also covers local models.
+Use a trusted Git repository with its build tools installed. Project checks can run generated code with your account's permissions. For a hosted provider, sign in to one of these CLIs. The [guide](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/docs/guide.md) also covers local models.
 
 | Subscription | CLI | Sign in |
 | --- | --- | --- |
@@ -48,24 +43,28 @@ You need macOS or Linux and Git. For a hosted provider, sign in to one of these 
 | Claude | `claude` | `claude auth login --claudeai` |
 | Google | `agy` | open `agy` and sign in with Google |
 
-## Quick start
+## Try a change
+
+From the repository root in an interactive terminal, describe one change.
 
 ```sh
-cd ~/git/my-project      # a Git repository built with Maven, the Gradle wrapper or Python unittest
-verrun init              # finds your build and test commands, then sets up your provider
-verrun check             # runs your build the way a task would; no model is called
-verrun feature "Reject negative prices and allow zero" --auto
+verrun feature "Reject negative prices and allow zero"
 ```
 
-For a written brief, use `verrun feature SPEC.md` instead. Run `verrun doctor` to check your setup.
+Verrun offers setup if needed. Review the build settings and commit the shared files it lists.
+Review the proposed checks and model budget before continuing. For step-by-step approval,
+use `verrun new feature` with the same description.
 
-The first prompt shows build permissions and the call budget. With `--auto`, Verrun handles routine approvals within your project rules. Omit it for step-by-step approval.
+For a written brief, run `verrun feature SPEC.md` or `verrun refactor SPEC.md`.
+Use `verrun status` in the original checkout to see progress. For a multi-part plan,
+open the printed report after delivery to inspect the requirements, commits and reviews.
+See [both Startlån examples](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/docs/startlaan.md).
 
 ## More
 
-- [README](https://github.com/verrun-dev/verrun#readme): how it works, with diagrams of the flow and the parts.
-- [Guide for 0.8.0b2](https://github.com/verrun-dev/verrun/blob/v0.8.0b2/docs/guide.md) covers commands, approvals and settings in the installed release.
-- [Changelog](https://github.com/verrun-dev/verrun/blob/main/CHANGELOG.md): what changed in each release, and how to upgrade.
-- [Issues](https://github.com/verrun-dev/verrun/issues): tell us where it stopped.
+- [README and walkthrough](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/README.md)
+- [Guide for 0.8.0b6](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/docs/guide.md)
+- [Changelog](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/CHANGELOG.md)
+- [Report an issue](https://github.com/verrun-dev/verrun/issues) without including credentials or private data.
 
-Verrun is in beta. License: [Apache 2.0](https://github.com/verrun-dev/verrun/blob/main/LICENSE).
+Verrun is in beta. [Apache 2.0 license](https://github.com/verrun-dev/verrun/blob/v0.8.0b6/LICENSE).
