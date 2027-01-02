@@ -17,6 +17,9 @@ class Verrun < Formula
 
   test do
     assert_match "verrun #{version}", shell_output("#{bin}/verrun --version")
-    assert_match "usage: verrun COMMAND", shell_output("#{bin}/verrun --help")
+    # If a different installation comes first on PATH, help names the invoked executable.
+    executable = bin/"verrun"
+    help = shell_output("#{executable} --help")
+    assert_match(/^usage: (?:verrun|#{Regexp.escape(executable.to_s)}) COMMAND /, help)
   end
 end
